@@ -1,4 +1,3 @@
-<img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/81526c1f-53e3-41c2-8327-843f34e4743e" />
 # K7+ ChromaImpostor — 0.28.1 beta
 
 [English version](README_EN.md)
