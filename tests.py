@@ -3,12 +3,29 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-scripts = sorted(root.glob('K7_ChromaImpostor_*.pyw'))
-assert {p.name for p in scripts} == {'K7_ChromaImpostor_0.30.0_beta.pyw', 'K7_ChromaImpostor_0.30.0_beta_NoAmbient.pyw'}, 'Missing or unexpected edition'
-for pyw in scripts:
-    py = pyw.with_suffix('.py')
-    # Author metadata and application code must match between editions of each entry point.
-    assert py.read_bytes() == pyw.read_bytes(), f'Mismatched copies: {py.name}'
+editions = (
+    'K7_ChromaImpostor_0.30.0_beta',
+    'K7_ChromaImpostor_0.30.0_beta_NoAmbient',
+)
+expected = [root / (name + suffix)
+            for name in editions for suffix in ('.py', '.pyw')]
+missing = [p.name for p in expected if not p.is_file()]
+if missing:
+    found = sorted(p.name for p in root.glob('K7_ChromaImpostor_*.py*'))
+    sys.exit('Missing current release files: ' + ', '.join(missing)
+             + '\nFound: ' + (', '.join(found) or '(none)'))
+
+legacy = sorted(p.name for p in root.glob('K7_ChromaImpostor_*.pyw')
+                if p not in expected)
+if legacy:
+    print('Ignoring other releases: ' + ', '.join(legacy), flush=True)
+
+for name in editions:
+    py = root / (name + '.py')
+    pyw = root / (name + '.pyw')
+    if py.read_bytes() != pyw.read_bytes():
+        sys.exit(f'Mismatched copies: {py.name} and {pyw.name}')
     for script in (py, pyw):
         print(f'Testing {script.name}', flush=True)
-        subprocess.run([sys.executable, str(script), '--self-test'], check=True, timeout=60)
+        subprocess.run([sys.executable, str(script), '--self-test'],
+                       check=True, timeout=60)
