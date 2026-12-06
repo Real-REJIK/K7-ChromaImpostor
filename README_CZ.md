@@ -1,78 +1,74 @@
-# K7+ ChromaImpostor — 0.28.1 beta
+# K7+ ChromaImpostor — 0.30.0 beta
 
-[English version](README_EN.md)
+[English](README.md) · [Stažení a starší verze](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Přehled změn](CHANGELOG.md)
 
-**Synchronizace RGB podsvícení klávesnice Genius Scorpion K7 Plus s Razer Chroma nebo barvami obrazovky. Bez nového ovladače.**
+**Synchronizace šesti RGB zón Genius Scorpion K7 Plus: Razer Chroma Studio, Chroma SDK / Audio Visualizer a volitelně barvy obrazovky.**
 
-K7+ ChromaImpostor je bezplatná neoficiální aplikace pro Windows 10 a 11, která umožňuje propojit šest světelných zón klávesnice Genius Scorpion K7 Plus s RGB efekty Razer Chroma (například s hudebním vizualizérem) nebo s barvami právě zobrazenými na monitoru, takže klávesnice může měnit barvy společně s hudbou či obrazem i bez oficiální podpory Razer Chroma. Ambient režim funguje i bez nainstalovaného softwaru Razer.
+K7+ ChromaImpostor je bezplatná neoficiální aplikace pro Windows. Propojuje šest světelných zón klávesnice Genius Scorpion K7 Plus s živými RGB daty Razeru nebo v edici Ambient s lokálně snímanými barvami obrazovky. Studio využívá náš samostatný experimentální UMDF ovladač VirtualK7 (LampArray) a Dynamické osvětlení Windows 11. Běžné SDK a Ambient nový ovladač nepotřebují.
 
 Vaše Genius klávesnice prochází krizí identity. Myslí si, že je Razer.
 
-## Rychlá instalace – na dvojklik
+## Rychlá instalace
 
-1. Stáhněte ZIP projektu (na GitHubu **Code → Download ZIP**) a celý jej rozbalte do vlastní místní složky, ve které máte právo zapisovat.
-2. Pokud Python ještě nemáte, nainstalujte 64bitový Python 3.14, 3.13 nebo 3.11 s Tkinterem a pipem z [python.org](https://www.python.org/downloads/windows/). Při instalaci ponechte dostupný Python launcher nebo přidejte Python do PATH, pokud je tato volba nabízena.
-3. Dvakrát klikněte na **`install.bat`**. Automaticky vybere vhodný Python, vytvoří místní prostředí `.venv` a nainstaluje potřebnou knihovnu HIDAPI. Pro stažení knihovny je nutné internetové připojení; práva správce nejsou potřeba.
-4. Po dokončení připojte klávesnici a ukončete Genius software i starší instance bridge (včetně ikon v oznamovací oblasti).
-5. Dvakrát klikněte na **`Start_Ambient.bat`** (Chroma i barvy obrazovky) nebo **`Start_NoAmbient.bat`** (pouze Chroma, bez snímání obrazovky).
+1. Stáhněte aktuální ZIP z [Releases](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) (nebo **Code → Download ZIP**) a celý jej rozbalte do místní složky s právem zápisu. Pomocné moduly ponechte u aplikace.
+2. Pokud Python nemáte, nainstalujte 64bitový Python 3.14, 3.13 nebo 3.11 s Tkinterem a pipem z [python.org](https://www.python.org/downloads/windows/).
+3. Spusťte **`install.bat`**. Vytvoří místní prostředí `.venv` a nainstaluje HIDAPI. Internet je potřeba pro stažení závislostí, práva správce nikoli. Tento krok **neinstaluje VirtualK7 ani nemění důvěru certifikátů**.
+4. Ukončete Genius software a starší ChromaImpostor (včetně systémové lišty). Připojte klávesnici.
+5. Spusťte **`Start_Ambient.bat`** nebo **`Start_NoAmbient.bat`**. Druhá edice neobsahuje implementaci snímání obrazovky. Obě umožňují češtinu i angličtinu v nastavení.
+6. Pro Studio postupujte podle samostatného návodu k volitelnému ovladači níže. Pokud již máte funkční VirtualK7, není potřeba přeinstalace.
 
-Pro běžné spuštění už instalaci neopakujte. Pokud přesunete složku projektu, vytvořte `.venv` znovu (`.venv` odstraňte a spusťte `install.bat`) a případně znovu nastavte automatické spouštění v aplikaci. Používejte pouze jednu instanci současně.
+Při přesunu složky vytvořte `.venv` znovu a zkontrolujte autostart. Verze 0.30 používá oddělené soubory nastavení a při prvním spuštění převezme kompatibilní starší nastavení, aniž přepíše soubory 0.28.1. Spouštějte pouze jednu instanci současně.
 
-## Funkce a edice
-- Zdroje Keypad, Mousepad a ChromaLink; upravitelné mapování šesti zón, Tartarus Hybrid, jas 0–7 a časové filtrování.
-- Ambient: navíc lokální snímání barev obrazovky, bez nutnosti Razer softwaru. Snímky se neukládají ani neodesílají.
-- NoAmbient: bez snímání obrazovky.
-- České a anglické GUI, náhled, lokální nastavení, přísný výběr podporovaného HID rozhraní (VID 0458, PID 6014).
-- Žádné vkládání kódu do procesů, změny služeb Razer ani registrace App ID. Chroma Studio zatím není implementováno.
+## Zdroje RGB a výkon
 
-## Původ HID protokolu
+| Režim | Chování |
+|---|---|
+| **Auto** | Prioritu má Chroma SDK / Visualizer, Studio je záloha. Interval kontroly priority SDK je nastavitelný (výchozí 5 s). Zachycení aktivity může vyžadovat více kontrol. |
+| **Studio Only** | Čte pouze VirtualK7, bez kontrol SDK. Doporučené, pokud Visualizer nepoužíváte. |
+| **Visualizer Only** | Čte pouze zvolený SDK zdroj, bez kontrol VirtualK7. Nepotřebuje ovladač. |
+| Ambient (plná edice) | Samostatný zdroj barev obrazovky; bez čtení Studia či SDK. |
 
-Komunikační protokol Genius Scorpion K7 Plus byl nezávisle analyzován tvůrcem projektu pomocí Pythonu: zachytáváním USB/HID komunikace vlastní klávesnice a experimentálním mapováním příkazů, LED zón, barev a úrovní jasu. Na základě těchto poznatků vznikla vlastní implementace ovládání klávesnice. Pro čtení Razer Chroma byly využity samostatné veřejné technické reference (viz licenční oznámení).
+Pro SDK vyberte rozložení Keypad, Mousepad nebo ChromaLink. Automatický náhled sleduje aktivní zdroj enginu, nemění nastavený SDK profil a při přetahování zón nepřepíná profil. Studio nabízí šest samostatně mapovatelných bodů. **Direct Studio Output** (standardně zapnuto) převádí každý bod na podporovanou barvu a hardwarový jas bez režimu Stable a softwarového jasu. K7+ neumí libovolné 24bitové RGB; podporuje sedm základních barev a sedm úrovní jasu plus vypnuto.
 
-## Jak aplikaci používat
+Jediné pracovní vlákno upravuje interval čtení podle aktivity. Aktivní animace je omezena nastavením FPS (výchozí 20). Statické barvy lze kontrolovat pomaleji; pro rychlou reakci nastavte **interval statického RGB Studia** na 50 ms, případně ho prodlužte. Nastavit lze také statické SDK RGB, hledání zdroje, kontrolu priority a prodlevu přepnutí. Při vypnuté synchronizaci i náhledu se RGB vstupy nečtou; kontroly zařízení a keepalive klávesnice mají vlastní časování. Statická barva sama o sobě neznamená neaktivní zdroj. Skutečná úspora CPU závisí na nastavení a hardwaru; měření CPU zatím není k dispozici.
 
-- **Razer Chroma:** Spusťte Razer Synapse / Chroma RGB (SDK) s aktivním efektem, například Audio Visualizer. V aplikaci vyberte zdroj a zapněte synchronizaci.
-- **Ambient:** Vyberte rozložení obrazovky a zapněte synchronizaci. Tento režim je dostupný jen v plné edici.
+## Volitelný ovladač VirtualK7 (jen pro Studio)
 
-### Ruční instalace pro pokročilé
+**Experimentální, Windows 11 x64.** Nejde o produkční ovladač podepsaný Microsoftem. Dodaný balíček UMDF vznikl ze vzorku vhidmini2 od Microsoftu a byl ručně vyzkoušen na PC správce projektu. Nový automatický instalátor a odinstalátor zatím nebyly spuštěny ve Windows. Jde o beta verzi, nikoliv záruku funkčnosti na všech sestavách.
 
-Dávkové soubory nejsou povinné. Pokud dáváte přednost příkazovému řádku, otevřete CMD ve složce projektu a použijte například Python 3.14:
+- Po `install.bat` a ukončení ChromaImpostoru spusťte **`Install_VirtualK7.bat`**. Potvrďte UAC, přečtěte si upozornění a zadejte `YES`, pouze pokud souhlasíte s lokálním testovacím podpisem a změnou důvěry certifikátů. Instalátor zkontroluje SHA-256 dodaného balíčku, vytvoří na daném PC jedinečný certifikát a neexportovatelný klíč, lokálně podepíše katalog, soukromý klíč odstraní a veřejný certifikát přidá do úložišť Root a TrustedPublisher místního počítače. Přidá balíček ovladače a zaregistruje `ROOT\VirtualK7`. Uloží přesný otisk certifikátu a identitu balíčku a zařízení pro pozdější úklid. Nedodává se soukromý klíč ani osobní podpis autora.
+- Otevřete **Nastavení → Přizpůsobení → Dynamické osvětlení**. Zapněte dynamické osvětlení, přesuňte Razer Chroma v ovládání osvětlení na pozadí na první místo, pokud je dostupný, a při konfliktech vypněte přednost aplikací v popředí. V Chroma Studio najděte šestibodový **Virtual K7+ RGB Strip**, nastavte a uložte efekt. V ChromaImpostoru vyberte Studio Only nebo Auto. Otestujte šest bodů a animaci. Virtuální zařízení není fyzická klávesnice Genius.
+- Při selhání podepsání, přidání balíčku nebo registrace nepokračujte naslepo; spusťte odpovídající odinstalátor pro úklid zaznamenaných změn. Nevypínejte Secure Boot, integritu paměti, vynucení podpisu ani antivir. Firemní politika může lokální testovací certifikát odmítnout; v takovém případě použijte SDK nebo Ambient. Po odinstalaci může být nutný restart.
+- **`Uninstall_VirtualK7.bat`** odstraní zařízení vytvořené instalátorem a zaznamenaný balíček. Až po úspěšném odebrání balíčku odstraní místní důvěru výhradně v konkrétní certifikát instalátoru, případný zbylý soukromý klíč a záznam o instalaci. Nejde o globální revokaci certifikátu. Složku projektu a Python prostředí ponechte do dokončení odinstalace. Ostatních certifikátů ani bezpečnostních zásad se nedotýká. Dříve ručně nainstalovaný VirtualK7 skripty záměrně nepřepíšou ani neodstraní; viz [poznámky k ovladači](VirtualK7/README.md).
+
+Balíček ovladače, zdrojový patch, licence a připnutá revize Microsoftu jsou ve složce `VirtualK7/`. Pro běžný provoz není potřeba WDK, Visual Studio, Battletron, cizí virtuální ovladač ani Razer App ID. Ve Windows 10 lze použít SDK nebo Ambient; Studio přes dynamické osvětlení vyžaduje Windows 11 s touto funkcí.
+
+## Ruční spuštění a diagnostika
 
 ```cmd
 py -3.14 -m pip install -r requirements.txt
-py -3.14 K7_ChromaImpostor_0.28.1_beta.py
+py -3.14 K7_ChromaImpostor_0.30.0_beta.py
+py -3.14 K7_ChromaImpostor_0.30.0_beta_NoAmbient.py --self-test
+py -3.14 K7_ChromaImpostor_0.30.0_beta.py --demo
 ```
 
-Pro NoAmbient spusťte `py -3.14 K7_ChromaImpostor_0.28.1_beta_NoAmbient.py`. Soubory `.pyw` mají stejný kód pro spuštění bez konzole přes pythonw; `.py` jsou vhodné pro diagnostiku. Pokud jste použili `install.bat`, použijte pro ruční příkazy `.venv\Scripts\python.exe` namísto `py -3.14`.
+Po `install.bat` nahraďte `py -3.14` za `.venv\Scripts\python.exe`. Každý `.pyw` má stejný kód jako odpovídající `.py`, ale běží bez konzole. Pro diagnostiku používejte `.py`. Obě edice používají HIDAPI a Tkinter a zachovávají původní výběr zařízení (VID 0458, PID 6014). Nastavení: `%LOCALAPPDATA%\K7RGBBridge` (`settings_030_beta.json` a `settings_030_noambient_beta.json`). Nesdílejte zbytečně osobní cesty ani logy.
 
-## Kompatibilita
-| Python (64 bit) | Ambient | NoAmbient | HIDAPI + Tkinter |
-|---|---|---|---|
-| 3.10 | neověřeno | neověřeno | neověřeno |
-| 3.11 | OK | OK | OK |
-| 3.12 | neověřeno | neověřeno | neověřeno |
-| 3.13 | OK | OK | OK |
-| 3.14 | OK | OK | OK |
+Pro vývojáře: `python tests.py`, `python -m unittest -v test_priority test_direct test_driver_setup test_release` a v obou edicích `.py --demo --smoke-test` (vyžaduje grafické prostředí). Testy simulují data, nikoli fyzický hardware. Dřívější 0.28 verze podle správce fungovaly s 64bitovým Pythonem 3.11/3.13/3.14. Správce potvrdil provoz dev4 Studio Direct na skutečném zařízení. Finální balík, port NoAmbient, automatický náhled a nové instalační skripty ještě čekají na regresní test ve Windows. Python 3.10/3.12 a jiné sestavy Windows nejsou prakticky ověřené.
 
-Výsledky místních testů správce pro 0.26.7 beta (RGB logika v 0.28.0 nezměněna): interní testy, importy a praktický provoz obou edic na 3.11, 3.13 a 3.14. Windows 10/11. HIDAPI 0.15.0 ověřeno na 3.11 a 3.13. Žádný had nebyl při testování zraněn. Aktualizace 0.28.0 byla ověřena interními testy a simulovaným GUI pod Linuxem; opakovaný test hardwaru ve Windows zatím neproběhl.
+## Starší verze
 
-Verze 0.28.1 mění instalaci, dokumentaci a číslo verze, nikoli RGB logiku. Nové dávkové soubory zatím čekají na praktický test ve Windows. Automatická instalace vybírá pouze 3.11, 3.13 a 3.14.
+**0.28.1 beta** je poslední vydání před VirtualK7. Zůstává jako alternativa pro SDK a Ambient bez nového ovladače. Stáhněte ji ze sekce [Releases](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) nebo z [původní revize zdrojů](https://github.com/Real-REJIK/K7-ChromaImpostor/tree/638a022c57f5345f5bc0987e2da42faefca8c22b). Nespouštějte obě verze současně. Starší verze neumí Chroma Studio.
 
-## Diagnostika
-```cmd
-py -3.14 K7_ChromaImpostor_0.28.1_beta.py --self-test
-py -3.14 K7_ChromaImpostor_0.28.1_beta_NoAmbient.py --self-test
-py -3.14 K7_ChromaImpostor_0.28.1_beta.py --demo
-```
-Po instalaci přes `install.bat` nahraďte v příkazech `py -3.14` za `.venv\Scripts\python.exe`. Self-test simuluje HID; neověřuje fyzický hardware. Demo je bez skutečného výstupu. Pokud chybí `hid`, instalujte závislosti stejnou verzí Pythonu, kterou spouštíte aplikaci. Nastavení: `%LOCALAPPDATA%\K7RGBBridge` (oddělené soubory obou edic). Před sdílením logů odstraňte osobní údaje.
+## Původ HID protokolu, licence a autor
 
-## Licence a autor
+Komunikační protokol Genius Scorpion K7 Plus nezávisle analyzoval tvůrce projektu pomocí Pythonu zachytáváním USB/HID komunikace vlastní klávesnice a experimentálním mapováním příkazů, zón, barev a jasu. Veřejné technické reference byly samostatně využity pro čtení Razer Chroma.
 
-Projekt je vydáván pod licencí [GNU GPL v3 nebo novější](LICENSE) (GPL-3.0-or-later). Původní oznámení třetích stran zůstávají zachována; viz [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Aplikace je pod licencí [GNU GPL v3 nebo novější](LICENSE). Samostatný ovladač VirtualK7 odvozený ze vzorku Microsoftu a jeho úpravy jsou pod [Microsoft Public License](VirtualK7/unsigned/Microsoft-LICENSE.txt). Viz [oznámení třetích stran](THIRD_PARTY_NOTICES.md) a [zdroje pro sestavení ovladače](VirtualK7/source/README-build.md).
 
-Neoficiální komunitní beta pro interoperabilitu zařízení. Projekt není spojen se společnostmi Razer ani Genius, není jimi schválen ani podporován. Razer, Chroma, Synapse a Genius jsou označení příslušných vlastníků. Originální software Razer není součástí distribuce. Aplikace je zdarma, bez reklam a předplatného. Poskytuje se bez záruk v rozsahu dovoleném zákonem.
+Neoficiální komunitní beta. Není spojena ani schválena společnostmi Razer, Genius nebo Microsoft. Názvy produktů jsou označení příslušných vlastníků. Originální software Razer se nedistribuuje. Bez vkládání kódu do procesů, změn služeb Razeru, reklam a předplatného. Ambient zpracovává barvy obrazovky pouze lokálně bez ukládání a odesílání snímků. Poskytováno bez záruky v rozsahu dovoleném zákonem.
 
-Díky autorům RazerSdkReader a Neuron za jejich veřejně dostupnou práci a technické reference.
+Díky autorům RazerSdkReader, Neuron a vzorků ovladačů Windows za veřejně dostupnou práci.
 
 ---
 

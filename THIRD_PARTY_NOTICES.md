@@ -31,3 +31,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## VirtualK7 (optional separate driver)
+
+The UMDF driver is derived from Microsoft's `Windows-driver-samples/hid/vhidmini2`, pinned to commit `bc620750290b6bd463a8168ade5e54255ab9cac7`, with VirtualK7 modifications. The separate driver package and corresponding patch/build materials are distributed under the Microsoft Public License (MS-PL), not the application GPL. See `VirtualK7/unsigned/Microsoft-LICENSE.txt` and `VirtualK7/source/README-build.md`. The local installation scripts and Python receiver are application-side GPL code. Microsoft is not an endorser or signer of this experimental package.
+
+Samostatný volitelný ovladač UMDF vychází ze vzorku Microsoftu `Windows-driver-samples/hid/vhidmini2` s výše uvedenou revizí a úpravami VirtualK7. Ovladač a patch pro sestavení jsou šířeny pod MS-PL, nikoli GPL aplikace. Místní instalační skripty a Python přijímač jsou součástí GPL aplikace. Microsoft tento experimentální balíček neschvaluje ani nepodepisuje.
