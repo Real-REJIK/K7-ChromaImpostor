@@ -6,7 +6,7 @@
 
 K7+ ChromaImpostor je bezplatná neoficiální aplikace pro Windows. Propojuje šest světelných zón klávesnice Genius Scorpion K7 Plus s živými RGB daty Razeru nebo v edici Ambient s lokálně snímanými barvami obrazovky. Studio využívá náš samostatný experimentální UMDF ovladač VirtualK7 (LampArray) a Dynamické osvětlení Windows 11. Běžné SDK a Ambient nový ovladač nepotřebují.
 
-Vaše Genius klávesnice prochází krizí identity. Myslí si, že je Razer.
+Vaše Genius klávesnice prochází krizí identity. 
 
 ## Rychlá instalace
 
