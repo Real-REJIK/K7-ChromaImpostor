@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0" || goto :badfolder
 title K7+ ChromaImpostor - Setup / Instalace
 echo.
-echo K7+ ChromaImpostor 0.30.0 beta - Setup / Instalace
+echo K7+ ChromaImpostor 0.30.1 beta - Setup / Instalace
 echo =================================================
 echo Local Python environment / Lokalni prostredi Pythonu: .venv
 echo No administrator rights needed / Bez prav spravce.
@@ -11,8 +11,8 @@ echo Internet is required for downloading dependencies.
 echo Internet je nutny pro stazeni knihoven.
 echo.
 if not exist "requirements.txt" goto :missing
-if not exist "K7_ChromaImpostor_0.30.0_beta.pyw" goto :missing
-if not exist "K7_ChromaImpostor_0.30.0_beta_NoAmbient.pyw" goto :missing
+if not exist "K7_ChromaImpostor_0.30.1_beta.pyw" goto :missing
+if not exist "K7_ChromaImpostor_0.30.1_beta_NoAmbient.pyw" goto :missing
 set "PYTHONHOME="
 set "PYTHONPATH="
 set "CHECK=import sys,struct,tkinter,venv; assert struct.calcsize('P') == 8 and sys.version_info[:2] in ((3,11),(3,13),(3,14))"

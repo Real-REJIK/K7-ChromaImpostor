@@ -5,10 +5,10 @@ set "PYTHONHOME="
 set "PYTHONPATH="
 if not exist ".venv\Scripts\pythonw.exe" goto :setup
 if not exist ".venv\Scripts\python.exe" goto :setup
-if not exist "K7_ChromaImpostor_0.30.0_beta.pyw" goto :failed
+if not exist "K7_ChromaImpostor_0.30.1_beta.pyw" goto :failed
 ".venv\Scripts\python.exe" -c "import hid, tkinter" >nul 2>&1
 if errorlevel 1 goto :setup
-start "" "%CD%\.venv\Scripts\pythonw.exe" "%CD%\K7_ChromaImpostor_0.30.0_beta.pyw"
+start "" "%CD%\.venv\Scripts\pythonw.exe" "%CD%\K7_ChromaImpostor_0.30.1_beta.pyw"
 if errorlevel 1 goto :failed
 exit /b 0
 :setup

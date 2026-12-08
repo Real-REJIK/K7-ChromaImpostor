@@ -4,8 +4,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 editions = (
-    'K7_ChromaImpostor_0.30.0_beta',
-    'K7_ChromaImpostor_0.30.0_beta_NoAmbient',
+    'K7_ChromaImpostor_0.30.1_beta',
+    'K7_ChromaImpostor_0.30.1_beta_NoAmbient',
 )
 expected = [root / (name + suffix)
             for name in editions for suffix in ('.py', '.pyw')]

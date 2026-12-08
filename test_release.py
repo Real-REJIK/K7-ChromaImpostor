@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent
 
 class ReleaseTests(unittest.TestCase):
     def test_both_demo_engines(self):
-        for name in ('K7_ChromaImpostor_0.30.0_beta.py','K7_ChromaImpostor_0.30.0_beta_NoAmbient.py'):
+        for name in ('K7_ChromaImpostor_0.30.1_beta.py','K7_ChromaImpostor_0.30.1_beta_NoAmbient.py'):
             with self.subTest(name=name):
                 spec=importlib.util.spec_from_file_location('release_'+name.replace('.','_'),ROOT/name)
                 app=importlib.util.module_from_spec(spec);spec.loader.exec_module(app)

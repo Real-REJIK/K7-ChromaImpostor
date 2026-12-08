@@ -1,4 +1,4 @@
-# K7+ ChromaImpostor — 0.30.0 beta
+# K7+ ChromaImpostor — 0.30.1 beta
 
 [Česky](README_CZ.md) · [Downloads and previous versions](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Changelog](CHANGELOG.md)
 
@@ -32,6 +32,16 @@ Select a Keypad, Mousepad or ChromaLink layout for SDK input. Auto preview follo
 
 The single worker adapts sampling to activity. Active animation is limited by the FPS setting (20 FPS by default). Static input can use slower intervals; set **Static Studio RGB interval** to 50 ms for faster reaction, or raise it for fewer idle reads. SDK and Studio static intervals, source-search interval, priority-probe interval and switching delay are configurable. Turning sync and preview off stops RGB input reads; existing device checks and keyboard keepalive are separate. A static color is not automatically an inactive source. CPU savings depend on settings and hardware; no CPU benchmark is claimed.
 
+### Maximum brightness (all RGB sources)
+
+In **Lighting → Output → Maximum brightness (%)**, select 0–100% (default 100%, preserving the previous behavior). The setting is saved immediately and applies to Studio Direct, SDK / Visualizer, Ambient and zone tests. It scales the final native brightness levels while preserving the original color selection and animation timing. At 60%, the maximum native level is 4/7; intermediate values are quantized to the supported hardware levels. In Software Brightness mode, the existing pulse density is retained but ON pulses are capped as well. The output preview reflects the limit; the input preview remains unchanged. At 0%, the synchronized output is dark.
+
+This limits the encoded LED drive level, not measured optical output, electrical power or temperature. Lower brightness may reduce heating, but no specific lifetime improvement is guaranteed. The limit applies only while ChromaImpostor controls the keyboard; firmware lighting after synchronization stops is not controlled by this setting. No new polling, dependencies or VirtualK7 driver changes are needed.
+
+**LED longevity:** Consider a 60% limit for everyday use (maximum hardware level 4/7). Lower drive levels may reduce power consumption, heat and component stress, potentially slowing LED degradation. Actual lifespan depends on hardware design, temperature and usage. 60% is an indicative recommendation, not a manufacturer-certified safety threshold. This software feature is not hardware protection and cannot guarantee longer life or prevent failure. Use the **LED longevity…** button next to the brightness selector for this explanation.
+
+**Upgrading from 0.30.0:** Existing 0.30 settings are retained. If you enabled autostart, enable it again in the new version to update the path to the renamed script. VirtualK7 is unchanged; do not reinstall it merely for this update.
+
 ## Optional VirtualK7 driver (Studio only)
 
 **Experimental, Windows 11 x64.** Not a Microsoft release-signed driver. The supplied UMDF package was built from Microsoft's vhidmini2 sample and was manually tested on the maintainer's PC. The new installer/uninstaller have not yet been executed on Windows. Do not treat this beta as production-ready on every machine.
@@ -47,9 +57,9 @@ The driver package, source/patch recipe, license and pinned upstream revision ar
 
 ```cmd
 py -3.14 -m pip install -r requirements.txt
-py -3.14 K7_ChromaImpostor_0.30.0_beta.py
-py -3.14 K7_ChromaImpostor_0.30.0_beta_NoAmbient.py --self-test
-py -3.14 K7_ChromaImpostor_0.30.0_beta.py --demo
+py -3.14 K7_ChromaImpostor_0.30.1_beta.py
+py -3.14 K7_ChromaImpostor_0.30.1_beta_NoAmbient.py --self-test
+py -3.14 K7_ChromaImpostor_0.30.1_beta.py --demo
 ```
 
 If you ran `install.bat`, replace `py -3.14` with `.venv\Scripts\python.exe`. `.pyw` is the console-free equivalent of each `.py` file. Use `.py` to diagnose errors. Both editions use HIDAPI and Tkinter; the application supports the original device selection (VID 0458, PID 6014). Settings are in `%LOCALAPPDATA%\K7RGBBridge` (`settings_030_beta.json` and `settings_030_noambient_beta.json`). Do not share personal paths or logs unnecessarily.

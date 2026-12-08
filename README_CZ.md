@@ -1,4 +1,4 @@
-# K7+ ChromaImpostor — 0.30.0 beta
+# K7+ ChromaImpostor — 0.30.1 beta
 
 [English](README.md) · [Stažení a starší verze](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Přehled změn](CHANGELOG.md)
 
@@ -6,7 +6,7 @@
 
 K7+ ChromaImpostor je bezplatná neoficiální aplikace pro Windows. Propojuje šest světelných zón klávesnice Genius Scorpion K7 Plus s živými RGB daty Razeru nebo v edici Ambient s lokálně snímanými barvami obrazovky. Studio využívá náš samostatný experimentální UMDF ovladač VirtualK7 (LampArray) a Dynamické osvětlení Windows 11. Běžné SDK a Ambient nový ovladač nepotřebují.
 
-Vaše Genius klávesnice prochází krizí identity. 
+Vaše Genius klávesnice prochází krizí identity. Myslí si, že je Razer.
 
 ## Rychlá instalace
 
@@ -32,6 +32,16 @@ Pro SDK vyberte rozložení Keypad, Mousepad nebo ChromaLink. Automatický náhl
 
 Jediné pracovní vlákno upravuje interval čtení podle aktivity. Aktivní animace je omezena nastavením FPS (výchozí 20). Statické barvy lze kontrolovat pomaleji; pro rychlou reakci nastavte **interval statického RGB Studia** na 50 ms, případně ho prodlužte. Nastavit lze také statické SDK RGB, hledání zdroje, kontrolu priority a prodlevu přepnutí. Při vypnuté synchronizaci i náhledu se RGB vstupy nečtou; kontroly zařízení a keepalive klávesnice mají vlastní časování. Statická barva sama o sobě neznamená neaktivní zdroj. Skutečná úspora CPU závisí na nastavení a hardwaru; měření CPU zatím není k dispozici.
 
+### Maximální jas (všechny zdroje RGB)
+
+V **Osvětlení → Výstup → Maximální jas (%)** zvolte 0–100 % (výchozí hodnota 100 % zachovává původní chování). Nastavení se ihned uloží a platí pro přímý výstup Studia, SDK / Visualizer, Ambient i test zón. Omezení přepočítá výsledné hardwarové úrovně jasu se zachováním původního výběru barev a časování animací. Při 60 % je nejvyšší hardwarová úroveň 4/7; mezihodnoty se zaokrouhlují na podporované úrovně. V režimu softwarového jasu zůstává zachována četnost světelných pulzů, ale omezen je i jejich maximální jas. Výstupní náhled zobrazuje omezený jas, vstupní náhled zůstává beze změny. Při 0 % je synchronizovaný výstup zhasnutý.
+
+Jde o omezení kódované intenzity LED, nikoliv naměřeného světelného výkonu, příkonu nebo teploty. Nižší jas může snížit zahřívání, konkrétní prodloužení životnosti ale není zaručeno. Omezení platí pouze při řízení klávesnice ChromaImpostorem; po ukončení synchronizace neomezuje vlastní efekty firmwaru. Není potřeba nový polling, závislosti ani změna ovladače VirtualK7.
+
+**Životnost LED:** Pro každodenní provoz zvažte 60 % (maximálně hardwarová úroveň 4/7). Nižší intenzita může omezit spotřebu, zahřívání a namáhání součástek, a tím potenciálně zpomalit degradaci LED. Skutečná životnost závisí na konstrukci, teplotě a používání. Hodnota 60 % je orientační doporučení, nikoli výrobcem stanovený bezpečnostní limit. Tato softwarová funkce není hardwarovou ochranou a nezaručuje delší životnost ani ochranu před poruchou. Vysvětlení je dostupné také tlačítkem **Životnost LED…** vedle volby jasu.
+
+**Aktualizace z 0.30.0:** Stávající nastavení řady 0.30 zůstává zachováno. Pokud používáte automatické spouštění, zapněte jej v nové verzi znovu, aby se aktualizovala cesta k přejmenovanému skriptu. VirtualK7 se nemění a není nutné ho přeinstalovat.
+
 ## Volitelný ovladač VirtualK7 (jen pro Studio)
 
 **Experimentální, Windows 11 x64.** Nejde o produkční ovladač podepsaný Microsoftem. Dodaný balíček UMDF vznikl ze vzorku vhidmini2 od Microsoftu a byl ručně vyzkoušen na PC správce projektu. Nový automatický instalátor a odinstalátor zatím nebyly spuštěny ve Windows. Jde o beta verzi, nikoliv záruku funkčnosti na všech sestavách.
@@ -47,9 +57,9 @@ Balíček ovladače, zdrojový patch, licence a připnutá revize Microsoftu jso
 
 ```cmd
 py -3.14 -m pip install -r requirements.txt
-py -3.14 K7_ChromaImpostor_0.30.0_beta.py
-py -3.14 K7_ChromaImpostor_0.30.0_beta_NoAmbient.py --self-test
-py -3.14 K7_ChromaImpostor_0.30.0_beta.py --demo
+py -3.14 K7_ChromaImpostor_0.30.1_beta.py
+py -3.14 K7_ChromaImpostor_0.30.1_beta_NoAmbient.py --self-test
+py -3.14 K7_ChromaImpostor_0.30.1_beta.py --demo
 ```
 
 Po `install.bat` nahraďte `py -3.14` za `.venv\Scripts\python.exe`. Každý `.pyw` má stejný kód jako odpovídající `.py`, ale běží bez konzole. Pro diagnostiku používejte `.py`. Obě edice používají HIDAPI a Tkinter a zachovávají původní výběr zařízení (VID 0458, PID 6014). Nastavení: `%LOCALAPPDATA%\K7RGBBridge` (`settings_030_beta.json` a `settings_030_noambient_beta.json`). Nesdílejte zbytečně osobní cesty ani logy.

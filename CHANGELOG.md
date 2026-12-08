@@ -1,5 +1,13 @@
 # Changelog / Změny
 
+## 0.30.1 beta — brightness limit update (2026-12-08)
+
+- EN: Persistent maximum brightness (0–100%, default 100%) for every RGB source and zone tests, using native K7 levels. Software brightness pulses are also limited; output preview follows the cap. No additional polling or driver changes.
+- CZ: Ukládané omezení maximálního jasu (0–100 %, výchozí 100 %) pro všechny RGB zdroje a test zón s využitím nativních úrovní K7. Omezeny jsou i pulzy softwarového jasu; náhled výstupu odpovídá limitu. Bez dalšího pollingu či změny ovladače.
+
+- EN: LED longevity guidance and limitations in the UI and documentation; suggested 60% for everyday use, default remains 100%. Existing settings retained. VirtualK7 unchanged.
+- CZ: Vysvětlení životnosti LED a omezení funkce v rozhraní i dokumentaci; doporučených 60 % pro běžný provoz, výchozích 100 % beze změny. Nastavení zachováno. VirtualK7 beze změny.
+
 ## 0.30.0 beta — 2026-12-06
 
 **EN**
