@@ -1,8 +1,8 @@
 # K7+ ChromaImpostor — 0.30.1 beta
 
-[English](README.md) · [Stažení a starší verze](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Přehled změn](CHANGELOG.md)
+[English](README.md) · [Stažení a starší verze](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Přehled změn](CHANGELOG.md) · [Právní informace](LEGAL.md) · [Soukromí](PRIVACY.md) · [Bezpečnost](SECURITY.md)
 
-**Synchronizace šesti RGB zón Genius Scorpion K7 Plus: Razer Chroma Studio, Chroma SDK / Audio Visualizer a volitelně barvy obrazovky.**
+**Synchronizace šesti RGB zón Genius™ Scorpion K7 Plus: Razer® Chroma Studio, Chroma SDK / Audio Visualizer a volitelně barvy obrazovky.**
 
 K7+ ChromaImpostor je bezplatná neoficiální aplikace pro Windows. Propojuje šest světelných zón klávesnice Genius Scorpion K7 Plus s živými RGB daty Razeru nebo v edici Ambient s lokálně snímanými barvami obrazovky. Studio využívá náš samostatný experimentální UMDF ovladač VirtualK7 (LampArray) a Dynamické osvětlení Windows 11. Běžné SDK a Ambient nový ovladač nepotřebují.
 
@@ -44,6 +44,8 @@ Jde o omezení kódované intenzity LED, nikoliv naměřeného světelného výk
 
 ## Volitelný ovladač VirtualK7 (jen pro Studio)
 
+**Pouze na testovacím systému.** Pro nové instalace doporučujeme samostatný experimentální doplněk VirtualK7, pokud je v Releases dostupný; rozbalte jeho obsah do kořene složky aplikace. Existující funkční ovladač není třeba přeinstalovat. Nepoužívejte na produkčním ani bezpečnostně citlivém systému.
+
 **Experimentální, Windows 11 x64.** Nejde o produkční ovladač podepsaný Microsoftem. Dodaný balíček UMDF vznikl ze vzorku vhidmini2 od Microsoftu a byl ručně vyzkoušen na PC správce projektu. Nový automatický instalátor a odinstalátor zatím nebyly spuštěny ve Windows. Jde o beta verzi, nikoliv záruku funkčnosti na všech sestavách.
 
 - Po `install.bat` a ukončení ChromaImpostoru spusťte **`Install_VirtualK7.bat`**. Potvrďte UAC, přečtěte si upozornění a zadejte `YES`, pouze pokud souhlasíte s lokálním testovacím podpisem a změnou důvěry certifikátů. Instalátor zkontroluje SHA-256 dodaného balíčku, vytvoří na daném PC jedinečný certifikát a neexportovatelný klíč, lokálně podepíše katalog, soukromý klíč odstraní a veřejný certifikát přidá do úložišť Root a TrustedPublisher místního počítače. Přidá balíček ovladače a zaregistruje `ROOT\VirtualK7`. Uloží přesný otisk certifikátu a identitu balíčku a zařízení pro pozdější úklid. Nedodává se soukromý klíč ani osobní podpis autora.
@@ -64,7 +66,7 @@ py -3.14 K7_ChromaImpostor_0.30.1_beta.py --demo
 
 Po `install.bat` nahraďte `py -3.14` za `.venv\Scripts\python.exe`. Každý `.pyw` má stejný kód jako odpovídající `.py`, ale běží bez konzole. Pro diagnostiku používejte `.py`. Obě edice používají HIDAPI a Tkinter a zachovávají původní výběr zařízení (VID 0458, PID 6014). Nastavení: `%LOCALAPPDATA%\K7RGBBridge` (`settings_030_beta.json` a `settings_030_noambient_beta.json`). Nesdílejte zbytečně osobní cesty ani logy.
 
-Pro vývojáře: `python tests.py`, `python -m unittest -v test_priority test_direct test_driver_setup test_release` a v obou edicích `.py --demo --smoke-test` (vyžaduje grafické prostředí). Testy simulují data, nikoli fyzický hardware. Dřívější 0.28 verze podle správce fungovaly s 64bitovým Pythonem 3.11/3.13/3.14. Správce potvrdil provoz dev4 Studio Direct na skutečném zařízení. Finální balík, port NoAmbient, automatický náhled a nové instalační skripty ještě čekají na regresní test ve Windows. Python 3.10/3.12 a jiné sestavy Windows nejsou prakticky ověřené.
+Pro vývojáře (úplný zdrojový balík nebo aplikace s volitelným doplňkem): `python tests.py`, `python -m unittest -v test_priority test_direct test_driver_setup test_release` a v obou edicích `.py --demo --smoke-test` (vyžaduje grafické prostředí). Testy simulují data, nikoli fyzický hardware. Dřívější 0.28 verze podle správce fungovaly s 64bitovým Pythonem 3.11/3.13/3.14. Správce potvrdil provoz dev4 Studio Direct na skutečném zařízení. Finální balík, port NoAmbient, automatický náhled a nové instalační skripty ještě čekají na regresní test ve Windows. Python 3.10/3.12 a jiné sestavy Windows nejsou prakticky ověřené.
 
 ## Starší verze
 
@@ -76,9 +78,11 @@ Komunikační protokol Genius Scorpion K7 Plus nezávisle analyzoval tvůrce pro
 
 Aplikace je pod licencí [GNU GPL v3 nebo novější](LICENSE). Samostatný ovladač VirtualK7 odvozený ze vzorku Microsoftu a jeho úpravy jsou pod [Microsoft Public License](VirtualK7/unsigned/Microsoft-LICENSE.txt). Viz [oznámení třetích stran](THIRD_PARTY_NOTICES.md) a [zdroje pro sestavení ovladače](VirtualK7/source/README-build.md).
 
-Neoficiální komunitní beta. Není spojena ani schválena společnostmi Razer, Genius nebo Microsoft. Názvy produktů jsou označení příslušných vlastníků. Originální software Razer se nedistribuuje. Bez vkládání kódu do procesů, změn služeb Razeru, reklam a předplatného. Ambient zpracovává barvy obrazovky pouze lokálně bez ukládání a odesílání snímků. Poskytováno bez záruky v rozsahu dovoleném zákonem.
+Neoficiální komunitní beta, bez spojení, sponzorství, schválení, certifikace nebo doporučení ze strany Razer, Genius, KYE Systems nebo Microsoft. Názvy slouží k identifikaci kompatibility. Originální software Razer se nedistribuuje; bez vkládání kódu do procesů a změn služeb Razeru. Bez záruk v rozsahu dovoleném zákonem; zákonem nevylučitelná odpovědnost a práva zůstávají zachována. Viz [právní upozornění](LEGAL.md), [soukromí](PRIVACY.md) a [bezpečnost](SECURITY.md). Ovladač VirtualK7 je experimentální a jeho nové instalační skripty ještě nebyly ověřeny ve Windows.
 
-Díky autorům RazerSdkReader, Neuron a vzorků ovladačů Windows za veřejně dostupnou práci.
+**Ochranné známky:** RAZER is the trademark or registered trademark of Razer Inc. Genius je ochranná známka společnosti KYE Systems Corp. Razer Chroma a Synapse jsou označení společnosti Razer nebo jejích přidružených společností. Ostatní ochranné známky a názvy výrobků náleží příslušným vlastníkům. Cizí názvy slouží pouze k identifikaci výrobků a kompatibility; nevyjadřují spojení s výrobci ani jejich doporučení.
+
+Díky autorům RazerSdkReader, Neuron a vzorků ovladačů Windows za veřejně dostupnou práci. Podle tvůrce sloužil Neuron při vývoji s pomocí AI pouze jako technická reference k porovnání a ověření poznatků, nikoli jako zdroj kódu či závislost. Viz [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

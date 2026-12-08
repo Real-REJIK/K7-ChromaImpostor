@@ -1,8 +1,8 @@
 # K7+ ChromaImpostor — 0.30.1 beta
 
-[Česky](README_CZ.md) · [Downloads and previous versions](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Changelog](CHANGELOG.md)
+[Česky](README_CZ.md) · [Downloads and previous versions](https://github.com/Real-REJIK/K7-ChromaImpostor/releases) · [Changelog](CHANGELOG.md) · [Legal](LEGAL.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
-**Six-zone RGB synchronization for the Genius Scorpion K7 Plus: Razer Chroma Studio, Chroma SDK / Audio Visualizer, and optional ambient screen colors.**
+**Six-zone RGB synchronization for the Genius™ Scorpion K7 Plus: Razer® Chroma Studio, Chroma SDK / Audio Visualizer, and optional ambient screen colors.**
 
 K7+ ChromaImpostor is a free, unofficial Windows application. It bridges the six lighting zones of a Genius Scorpion K7 Plus to Razer's live RGB data or, in the Ambient edition, to locally sampled screen colors. Studio support uses our separate experimental VirtualK7 UMDF LampArray device and Windows 11 Dynamic Lighting. The ordinary SDK and Ambient modes do not require a new driver.
 
@@ -44,6 +44,8 @@ This limits the encoded LED drive level, not measured optical output, electrical
 
 ## Optional VirtualK7 driver (Studio only)
 
+**Test systems only.** For new installs, prefer the separate experimental VirtualK7 add-on if available in Releases; extract its contents into the application root. Existing working drivers need no reinstallation. Do not use on production or security-sensitive systems.
+
 **Experimental, Windows 11 x64.** Not a Microsoft release-signed driver. The supplied UMDF package was built from Microsoft's vhidmini2 sample and was manually tested on the maintainer's PC. The new installer/uninstaller have not yet been executed on Windows. Do not treat this beta as production-ready on every machine.
 
 - Run **`Install_VirtualK7.bat`** after `install.bat`, with ChromaImpostor closed. Confirm UAC and read the prompt. Type `YES` only if you accept local test signing and the certificate-trust changes. The installer verifies the bundled unsigned package, creates a unique non-exportable code-signing key and certificate on that computer, signs the catalog locally, deletes the private key, and trusts the public certificate in the local machine Root and TrustedPublisher stores. It stages the package and registers the `ROOT\VirtualK7` device. It records the exact certificate thumbprint and package/device identities for cleanup. No private key or personal author certificate is distributed.
@@ -64,7 +66,7 @@ py -3.14 K7_ChromaImpostor_0.30.1_beta.py --demo
 
 If you ran `install.bat`, replace `py -3.14` with `.venv\Scripts\python.exe`. `.pyw` is the console-free equivalent of each `.py` file. Use `.py` to diagnose errors. Both editions use HIDAPI and Tkinter; the application supports the original device selection (VID 0458, PID 6014). Settings are in `%LOCALAPPDATA%\K7RGBBridge` (`settings_030_beta.json` and `settings_030_noambient_beta.json`). Do not share personal paths or logs unnecessarily.
 
-For developers: `python tests.py`, `python -m unittest -v test_priority test_direct test_driver_setup test_release`, and each `.py --demo --smoke-test` (requires a graphical desktop). These simulate data and do not test physical hardware. Earlier 0.28 releases were reported working with 64-bit Python 3.11/3.13/3.14. For 0.30, the maintainer confirmed the dev4 Studio Direct pipeline on real hardware. The final package, NoAmbient port, auto-preview and the new setup scripts still need a Windows regression test. Python 3.10/3.12 and other Windows builds remain unverified for real hardware.
+For developers (complete source snapshot, or application with optional add-on): `python tests.py`, `python -m unittest -v test_priority test_direct test_driver_setup test_release`, and each `.py --demo --smoke-test` (requires a graphical desktop). These simulate data and do not test physical hardware. Earlier 0.28 releases were reported working with 64-bit Python 3.11/3.13/3.14. For 0.30, the maintainer confirmed the dev4 Studio Direct pipeline on real hardware. The final package, NoAmbient port, auto-preview and the new setup scripts still need a Windows regression test. Python 3.10/3.12 and other Windows builds remain unverified for real hardware.
 
 ## Previous version
 
@@ -76,9 +78,11 @@ The Genius Scorpion K7 Plus communication protocol was independently analyzed by
 
 The application is released under [GNU GPL v3 or later](LICENSE). The separately distributed Microsoft-derived VirtualK7 driver and its modifications are under the [Microsoft Public License](VirtualK7/unsigned/Microsoft-LICENSE.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) and [driver build sources](VirtualK7/source/README-build.md).
 
-Unofficial community beta. Not affiliated with or endorsed by Razer, Genius or Microsoft. Product names are their owners' marks. No proprietary Razer software is redistributed. No process injection, Razer service modifications, ads or subscriptions. Ambient captures screen colors locally without storing or transmitting frames. Provided without warranty to the extent permitted by law.
+Unofficial community beta; not affiliated with, sponsored, approved, certified or endorsed by Razer, Genius, KYE Systems or Microsoft. Names identify compatibility. No proprietary Razer software is redistributed; no process injection or Razer service modifications. No warranty to the extent permitted by law; mandatory liability and rights remain unaffected. See [legal notices](LEGAL.md), [privacy](PRIVACY.md) and [security](SECURITY.md). The VirtualK7 driver is experimental and its new setup scripts still need Windows validation.
 
-Thanks to RazerSdkReader, Neuron, and the Microsoft Windows driver sample authors for their publicly available work.
+**Trademark notice:** RAZER is the trademark or registered trademark of Razer Inc. Genius is a trademark of KYE Systems Corp. Razer Chroma and Synapse are marks of Razer or its affiliates. All other marks and product names belong to their respective owners. Third-party names are used solely to identify products and compatibility; no affiliation or endorsement is implied.
+
+Thanks to RazerSdkReader, Neuron, and the Microsoft Windows driver sample authors for their publicly available work. Neuron was consulted only as a technical reference for comparison and verification during AI-assisted development, not as a code source or dependency, according to the creator. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

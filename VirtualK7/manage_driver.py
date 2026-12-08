@@ -135,6 +135,9 @@ def install():
         raise RuntimeError('An existing VirtualK7 device/package was detected. Keep using it or remove it manually first. No certificate changes made.')
     verify_payload(ROOT/'unsigned')
     print('EXPERIMENTAL / EXPERIMENTALNI: local self-signed driver, not Microsoft release-signed.')
+    print('Test systems only. Do not install on production or security-sensitive systems.')
+    print('Pouze testovaci systemy. Neinstalujte na produkcni ani bezpecnostne citlive systemy.')
+    print('New setup scripts still require Windows validation / Nove skripty dosud neovereny ve Windows.')
     print('Adds a unique certificate to LocalMachine Root and TrustedPublisher. No boot/security policy changes.')
     print('Prida vlastni certifikat do systemove duvery. Soukromy klic po podpisu smaze.')
     if input('Type YES to install / Pro instalaci napiste YES: ').strip() != 'YES': return

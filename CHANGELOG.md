@@ -8,6 +8,9 @@
 - EN: LED longevity guidance and limitations in the UI and documentation; suggested 60% for everyday use, default remains 100%. Existing settings retained. VirtualK7 unchanged.
 - CZ: Vysvětlení životnosti LED a omezení funkce v rozhraní i dokumentaci; doporučených 60 % pro běžný provoz, výchozích 100 % beze změny. Nastavení zachováno. VirtualK7 beze změny.
 
+- EN/CZ: Clarified trademark attribution in documentation and About; no change to project name or runtime behavior. / Upřesněno označení vlastníků ochranných známek v dokumentaci a dialogu O aplikaci; název projektu ani jeho funkce se nemění.
+- EN/CZ: Legal, privacy, security and provenance documentation; clarified About notices and experimental driver warning. Neuron clarified as a comparison-only technical reference. No changes to RGB engine or driver payload. / Právní informace, soukromí, bezpečnost a původ součástí; upřesnění v dialogu O aplikaci a varování ovladače. Neuron upřesněn jako technická reference pouze pro porovnání. Bez změny RGB enginu nebo binárního ovladače.
+
 ## 0.30.0 beta — 2026-12-06
 
 **EN**
